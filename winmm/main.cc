@@ -1,0 +1,226 @@
+// Copyright 2026 jeonghun
+
+#include <windows.h>
+#include "api_hook.h"
+#include "dll_loader.h"
+#include "kr_patch.h"
+
+#pragma comment(linker, "/export:CloseDriver=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.CloseDriver\"")
+#pragma comment(linker, "/export:DefDriverProc=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.DefDriverProc\"")
+#pragma comment(linker, "/export:DriverCallback=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.DriverCallback\"")
+#pragma comment(linker, "/export:DrvGetModuleHandle=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.DrvGetModuleHandle\"")
+#pragma comment(linker, "/export:GetDriverModuleHandle=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.GetDriverModuleHandle\"")
+#pragma comment(linker, "/export:OpenDriver=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.OpenDriver\"")
+#pragma comment(linker, "/export:PlaySound=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.PlaySound\"")
+#pragma comment(linker, "/export:PlaySoundA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.PlaySoundA\"")
+#pragma comment(linker, "/export:PlaySoundW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.PlaySoundW\"")
+#pragma comment(linker, "/export:SendDriverMessage=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.SendDriverMessage\"")
+#pragma comment(linker, "/export:WOWAppExit=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.WOWAppExit\"")
+#pragma comment(linker, "/export:auxGetDevCapsA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.auxGetDevCapsA\"")
+#pragma comment(linker, "/export:auxGetDevCapsW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.auxGetDevCapsW\"")
+#pragma comment(linker, "/export:auxGetNumDevs=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.auxGetNumDevs\"")
+#pragma comment(linker, "/export:auxGetVolume=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.auxGetVolume\"")
+#pragma comment(linker, "/export:auxOutMessage=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.auxOutMessage\"")
+#pragma comment(linker, "/export:auxSetVolume=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.auxSetVolume\"")
+#pragma comment(linker, "/export:joyConfigChanged=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.joyConfigChanged\"")
+#pragma comment(linker, "/export:joyGetDevCapsA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.joyGetDevCapsA\"")
+#pragma comment(linker, "/export:joyGetDevCapsW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.joyGetDevCapsW\"")
+#pragma comment(linker, "/export:joyGetNumDevs=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.joyGetNumDevs\"")
+#pragma comment(linker, "/export:joyGetPos=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.joyGetPos\"")
+#pragma comment(linker, "/export:joyGetPosEx=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.joyGetPosEx\"")
+#pragma comment(linker, "/export:joyGetThreshold=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.joyGetThreshold\"")
+#pragma comment(linker, "/export:joyReleaseCapture=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.joyReleaseCapture\"")
+#pragma comment(linker, "/export:joySetCapture=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.joySetCapture\"")
+#pragma comment(linker, "/export:joySetThreshold=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.joySetThreshold\"")
+#pragma comment(linker, "/export:mciDriverNotify=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciDriverNotify\"")
+#pragma comment(linker, "/export:mciDriverYield=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciDriverYield\"")
+#pragma comment(linker, "/export:mciExecute=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciExecute\"")
+#pragma comment(linker, "/export:mciFreeCommandResource=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciFreeCommandResource\"")
+#pragma comment(linker, "/export:mciGetCreatorTask=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciGetCreatorTask\"")
+#pragma comment(linker, "/export:mciGetDeviceIDA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciGetDeviceIDA\"")
+#pragma comment(linker, "/export:mciGetDeviceIDFromElementIDA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciGetDeviceIDFromElementIDA\"")
+#pragma comment(linker, "/export:mciGetDeviceIDFromElementIDW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciGetDeviceIDFromElementIDW\"")
+#pragma comment(linker, "/export:mciGetDeviceIDW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciGetDeviceIDW\"")
+#pragma comment(linker, "/export:mciGetDriverData=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciGetDriverData\"")
+#pragma comment(linker, "/export:mciGetErrorStringA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciGetErrorStringA\"")
+#pragma comment(linker, "/export:mciGetErrorStringW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciGetErrorStringW\"")
+#pragma comment(linker, "/export:mciGetYieldProc=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciGetYieldProc\"")
+#pragma comment(linker, "/export:mciLoadCommandResource=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciLoadCommandResource\"")
+#pragma comment(linker, "/export:mciSendCommandW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciSendCommandW\"")
+#pragma comment(linker, "/export:mciSendStringA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciSendStringA\"")
+#pragma comment(linker, "/export:mciSendStringW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciSendStringW\"")
+#pragma comment(linker, "/export:mciSetDriverData=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciSetDriverData\"")
+#pragma comment(linker, "/export:mciSetYieldProc=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mciSetYieldProc\"")
+#pragma comment(linker, "/export:midiConnect=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiConnect\"")
+#pragma comment(linker, "/export:midiDisconnect=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiDisconnect\"")
+#pragma comment(linker, "/export:midiInAddBuffer=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInAddBuffer\"")
+#pragma comment(linker, "/export:midiInClose=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInClose\"")
+#pragma comment(linker, "/export:midiInGetDevCapsA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInGetDevCapsA\"")
+#pragma comment(linker, "/export:midiInGetDevCapsW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInGetDevCapsW\"")
+#pragma comment(linker, "/export:midiInGetErrorTextA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInGetErrorTextA\"")
+#pragma comment(linker, "/export:midiInGetErrorTextW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInGetErrorTextW\"")
+#pragma comment(linker, "/export:midiInGetID=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInGetID\"")
+#pragma comment(linker, "/export:midiInGetNumDevs=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInGetNumDevs\"")
+#pragma comment(linker, "/export:midiInMessage=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInMessage\"")
+#pragma comment(linker, "/export:midiInOpen=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInOpen\"")
+#pragma comment(linker, "/export:midiInPrepareHeader=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInPrepareHeader\"")
+#pragma comment(linker, "/export:midiInReset=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInReset\"")
+#pragma comment(linker, "/export:midiInStart=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInStart\"")
+#pragma comment(linker, "/export:midiInStop=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInStop\"")
+#pragma comment(linker, "/export:midiInUnprepareHeader=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiInUnprepareHeader\"")
+#pragma comment(linker, "/export:midiOutCacheDrumPatches=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutCacheDrumPatches\"")
+#pragma comment(linker, "/export:midiOutCachePatches=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutCachePatches\"")
+#pragma comment(linker, "/export:midiOutClose=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutClose\"")
+#pragma comment(linker, "/export:midiOutGetDevCapsA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutGetDevCapsA\"")
+#pragma comment(linker, "/export:midiOutGetDevCapsW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutGetDevCapsW\"")
+#pragma comment(linker, "/export:midiOutGetErrorTextA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutGetErrorTextA\"")
+#pragma comment(linker, "/export:midiOutGetErrorTextW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutGetErrorTextW\"")
+#pragma comment(linker, "/export:midiOutGetID=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutGetID\"")
+#pragma comment(linker, "/export:midiOutGetNumDevs=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutGetNumDevs\"")
+#pragma comment(linker, "/export:midiOutGetVolume=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutGetVolume\"")
+#pragma comment(linker, "/export:midiOutLongMsg=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutLongMsg\"")
+#pragma comment(linker, "/export:midiOutMessage=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutMessage\"")
+#pragma comment(linker, "/export:midiOutOpen=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutOpen\"")
+#pragma comment(linker, "/export:midiOutPrepareHeader=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutPrepareHeader\"")
+#pragma comment(linker, "/export:midiOutReset=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutReset\"")
+#pragma comment(linker, "/export:midiOutSetVolume=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutSetVolume\"")
+#pragma comment(linker, "/export:midiOutShortMsg=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutShortMsg\"")
+#pragma comment(linker, "/export:midiOutUnprepareHeader=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiOutUnprepareHeader\"")
+#pragma comment(linker, "/export:midiStreamClose=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiStreamClose\"")
+#pragma comment(linker, "/export:midiStreamOpen=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiStreamOpen\"")
+#pragma comment(linker, "/export:midiStreamOut=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiStreamOut\"")
+#pragma comment(linker, "/export:midiStreamPause=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiStreamPause\"")
+#pragma comment(linker, "/export:midiStreamPosition=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiStreamPosition\"")
+#pragma comment(linker, "/export:midiStreamProperty=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiStreamProperty\"")
+#pragma comment(linker, "/export:midiStreamRestart=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiStreamRestart\"")
+#pragma comment(linker, "/export:midiStreamStop=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.midiStreamStop\"")
+#pragma comment(linker, "/export:mixerClose=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerClose\"")
+#pragma comment(linker, "/export:mixerGetControlDetailsA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerGetControlDetailsA\"")
+#pragma comment(linker, "/export:mixerGetControlDetailsW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerGetControlDetailsW\"")
+#pragma comment(linker, "/export:mixerGetDevCapsA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerGetDevCapsA\"")
+#pragma comment(linker, "/export:mixerGetDevCapsW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerGetDevCapsW\"")
+#pragma comment(linker, "/export:mixerGetID=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerGetID\"")
+#pragma comment(linker, "/export:mixerGetLineControlsA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerGetLineControlsA\"")
+#pragma comment(linker, "/export:mixerGetLineControlsW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerGetLineControlsW\"")
+#pragma comment(linker, "/export:mixerGetLineInfoA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerGetLineInfoA\"")
+#pragma comment(linker, "/export:mixerGetLineInfoW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerGetLineInfoW\"")
+#pragma comment(linker, "/export:mixerGetNumDevs=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerGetNumDevs\"")
+#pragma comment(linker, "/export:mixerMessage=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerMessage\"")
+#pragma comment(linker, "/export:mixerOpen=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerOpen\"")
+#pragma comment(linker, "/export:mixerSetControlDetails=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mixerSetControlDetails\"")
+#pragma comment(linker, "/export:mmDrvInstall=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmDrvInstall\"")
+#pragma comment(linker, "/export:mmGetCurrentTask=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmGetCurrentTask\"")
+#pragma comment(linker, "/export:mmTaskBlock=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmTaskBlock\"")
+#pragma comment(linker, "/export:mmTaskCreate=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmTaskCreate\"")
+#pragma comment(linker, "/export:mmTaskSignal=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmTaskSignal\"")
+#pragma comment(linker, "/export:mmTaskYield=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmTaskYield\"")
+#pragma comment(linker, "/export:mmioAdvance=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioAdvance\"")
+#pragma comment(linker, "/export:mmioAscend=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioAscend\"")
+#pragma comment(linker, "/export:mmioClose=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioClose\"")
+#pragma comment(linker, "/export:mmioCreateChunk=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioCreateChunk\"")
+#pragma comment(linker, "/export:mmioDescend=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioDescend\"")
+#pragma comment(linker, "/export:mmioFlush=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioFlush\"")
+#pragma comment(linker, "/export:mmioGetInfo=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioGetInfo\"")
+#pragma comment(linker, "/export:mmioInstallIOProcA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioInstallIOProcA\"")
+#pragma comment(linker, "/export:mmioInstallIOProcW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioInstallIOProcW\"")
+#pragma comment(linker, "/export:mmioOpenA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioOpenA\"")
+#pragma comment(linker, "/export:mmioOpenW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioOpenW\"")
+#pragma comment(linker, "/export:mmioRead=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioRead\"")
+#pragma comment(linker, "/export:mmioRenameA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioRenameA\"")
+#pragma comment(linker, "/export:mmioRenameW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioRenameW\"")
+#pragma comment(linker, "/export:mmioSeek=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioSeek\"")
+#pragma comment(linker, "/export:mmioSendMessage=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioSendMessage\"")
+#pragma comment(linker, "/export:mmioSetBuffer=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioSetBuffer\"")
+#pragma comment(linker, "/export:mmioSetInfo=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioSetInfo\"")
+#pragma comment(linker, "/export:mmioStringToFOURCCA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioStringToFOURCCA\"")
+#pragma comment(linker, "/export:mmioStringToFOURCCW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioStringToFOURCCW\"")
+#pragma comment(linker, "/export:mmioWrite=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmioWrite\"")
+#pragma comment(linker, "/export:mmsystemGetVersion=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.mmsystemGetVersion\"")
+#pragma comment(linker, "/export:sndPlaySoundA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.sndPlaySoundA\"")
+#pragma comment(linker, "/export:sndPlaySoundW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.sndPlaySoundW\"")
+#pragma comment(linker, "/export:timeBeginPeriod=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.timeBeginPeriod\"")
+#pragma comment(linker, "/export:timeEndPeriod=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.timeEndPeriod\"")
+#pragma comment(linker, "/export:timeGetDevCaps=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.timeGetDevCaps\"")
+#pragma comment(linker, "/export:timeGetSystemTime=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.timeGetSystemTime\"")
+#pragma comment(linker, "/export:timeGetTime=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.timeGetTime\"")
+#pragma comment(linker, "/export:timeKillEvent=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.timeKillEvent\"")
+#pragma comment(linker, "/export:timeSetEvent=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.timeSetEvent\"")
+#pragma comment(linker, "/export:waveInAddBuffer=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInAddBuffer\"")
+#pragma comment(linker, "/export:waveInClose=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInClose\"")
+#pragma comment(linker, "/export:waveInGetDevCapsA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInGetDevCapsA\"")
+#pragma comment(linker, "/export:waveInGetDevCapsW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInGetDevCapsW\"")
+#pragma comment(linker, "/export:waveInGetErrorTextA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInGetErrorTextA\"")
+#pragma comment(linker, "/export:waveInGetErrorTextW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInGetErrorTextW\"")
+#pragma comment(linker, "/export:waveInGetID=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInGetID\"")
+#pragma comment(linker, "/export:waveInGetNumDevs=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInGetNumDevs\"")
+#pragma comment(linker, "/export:waveInGetPosition=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInGetPosition\"")
+#pragma comment(linker, "/export:waveInMessage=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInMessage\"")
+#pragma comment(linker, "/export:waveInOpen=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInOpen\"")
+#pragma comment(linker, "/export:waveInPrepareHeader=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInPrepareHeader\"")
+#pragma comment(linker, "/export:waveInReset=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInReset\"")
+#pragma comment(linker, "/export:waveInStart=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInStart\"")
+#pragma comment(linker, "/export:waveInStop=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInStop\"")
+#pragma comment(linker, "/export:waveInUnprepareHeader=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveInUnprepareHeader\"")
+#pragma comment(linker, "/export:waveOutBreakLoop=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutBreakLoop\"")
+#pragma comment(linker, "/export:waveOutClose=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutClose\"")
+#pragma comment(linker, "/export:waveOutGetDevCapsA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutGetDevCapsA\"")
+#pragma comment(linker, "/export:waveOutGetDevCapsW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutGetDevCapsW\"")
+#pragma comment(linker, "/export:waveOutGetErrorTextA=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutGetErrorTextA\"")
+#pragma comment(linker, "/export:waveOutGetErrorTextW=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutGetErrorTextW\"")
+#pragma comment(linker, "/export:waveOutGetID=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutGetID\"")
+#pragma comment(linker, "/export:waveOutGetNumDevs=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutGetNumDevs\"")
+#pragma comment(linker, "/export:waveOutGetPitch=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutGetPitch\"")
+#pragma comment(linker, "/export:waveOutGetPlaybackRate=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutGetPlaybackRate\"")
+#pragma comment(linker, "/export:waveOutGetPosition=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutGetPosition\"")
+#pragma comment(linker, "/export:waveOutGetVolume=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutGetVolume\"")
+#pragma comment(linker, "/export:waveOutMessage=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutMessage\"")
+#pragma comment(linker, "/export:waveOutOpen=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutOpen\"")
+#pragma comment(linker, "/export:waveOutPause=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutPause\"")
+#pragma comment(linker, "/export:waveOutPrepareHeader=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutPrepareHeader\"")
+#pragma comment(linker, "/export:waveOutReset=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutReset\"")
+#pragma comment(linker, "/export:waveOutRestart=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutRestart\"")
+#pragma comment(linker, "/export:waveOutSetPitch=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutSetPitch\"")
+#pragma comment(linker, "/export:waveOutSetPlaybackRate=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutSetPlaybackRate\"")
+#pragma comment(linker, "/export:waveOutSetVolume=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutSetVolume\"")
+#pragma comment(linker, "/export:waveOutUnprepareHeader=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutUnprepareHeader\"")
+#pragma comment(linker, "/export:waveOutWrite=\"\\\\.\\GLOBALROOT\\SystemRoot\\SysWOW64\\winmm.dll.waveOutWrite\"")
+
+#pragma comment(linker, "/export:mciSendCommandA=\"_hook_mciSendCommandA@16\"")
+extern "C" MCIERROR WINAPI hook_mciSendCommandA(MCIDEVICEID mciId, UINT uMsg, DWORD_PTR dwParam1, DWORD_PTR dwParam2) {
+  static dll_loader winmm(L"winmm", true);
+  static const auto orig_mci_send =
+      winmm.get_func_ptr<decltype(&mciSendCommandA)>("mciSendCommandA");
+  kr::EnsureTextApplied();
+  if (uMsg == MCI_OPEN) {
+    MCI_OPEN_PARMSA* open_params = reinterpret_cast<MCI_OPEN_PARMSA*>(dwParam2);
+    if (open_params != nullptr &&
+        open_params->lpstrDeviceType == (LPCSTR)MCI_DEVTYPE_WAVEFORM_AUDIO) {
+      dwParam1 = MCI_WAIT | MCI_OPEN_TYPE | MCI_OPEN_ELEMENT;
+      open_params->lpstrDeviceType = "waveaudio";
+    }
+  }
+  return orig_mci_send(mciId, uMsg, dwParam1, dwParam2);
+}
+
+static bool check_launcher_instance() {
+  wchar_t filename[MAX_PATH] = { 0 };
+  GetModuleFileName(NULL, filename, _countof(filename));
+  return _wcsicmp(PathFindFileName(filename), L"San5WPK_Launcher.exe") == 0;
+}
+
+int APIENTRY DllMain(HMODULE hDLL, DWORD Reason, LPVOID Reserved) {
+  switch (Reason) {
+    case DLL_PROCESS_ATTACH:
+      DisableThreadLibraryCalls(hDLL);
+      if (check_launcher_instance() == false)
+        api_hook::apply(hDLL);
+      break;
+
+    case DLL_PROCESS_DETACH:
+      if (Reserved == nullptr && check_launcher_instance() == false)
+        api_hook::undo();
+      break;
+  }
+
+  return TRUE;
+}

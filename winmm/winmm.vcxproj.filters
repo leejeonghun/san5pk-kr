@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="api_hook.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="code_patcher.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="func_hooker.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="iat_hooker.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kr_font.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kr_game_data.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kr_josa.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kr_moji_logic.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kr_moji_tables.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kr_moji_ui.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kr_patch.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kr_ui_strings.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kr_wheel.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="precompile.cc">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="api_hook.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="code_patcher.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="dll_loader.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="func_hooker.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="iat_hooker.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="kr_font.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="kr_game_data.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="kr_josa.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="kr_moji_logic.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="kr_moji_tables.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="kr_moji_ui.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="kr_patch.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="kr_ui_strings.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="kr_wheel.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="precompile.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="codepage.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="winmm.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+</Project>
